@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "archived_inputs",
   "description": "archived inputs",
-  "entrypoint": "nfgs.inputs",
+  "entrypoint": "cfgs.inputs",
   "arguments": {
     "manifest": "{project_root}/configs/archived_inputs_manifest.json",
     "destination": "{project_root}/data/nfpt"

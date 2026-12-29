@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "low_lou_rho0",
   "description": "Bottom-driven Low--Lou family baseline at rho=0",
-  "entrypoint": "nfgs._backend.experiments.nfgs_paper.analytic_nlfff.run",
+  "entrypoint": "cfgs._backend.experiments.cfgs_paper.analytic_nlfff.run",
   "arguments": {
     "output_dir": "{output_root}/low_lou_baselines/rho0",
     "field_cache_dir": "{output_root}/low_lou_baselines/rho0/fields",

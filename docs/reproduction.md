@@ -73,7 +73,7 @@ identity with the archived manuscript layout.
 ## Archived data
 
 The versioned comparison-field archive is about 550 MB and is kept outside
-Git history. `nfgs.inputs` verifies its archive checksum and each NPZ checksum;
+Git history. `cfgs.inputs` verifies its archive checksum and each NPZ checksum;
 unexpected archive members are rejected. The manifest is included in Git.
 `reference_results/` contains small, explicitly archived tables and figures;
 `results/` and downloaded fields are ignored by Git.

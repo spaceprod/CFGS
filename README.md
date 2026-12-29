@@ -1,4 +1,6 @@
-# NFGS
+# CFGS
+
+**Coronal Field Formulation with Gaussian Separation**
 
 Gaussian-separated nonlinear force-free reconstruction with explicit control
 of the photospheric coronal-current imprint (CCI).
@@ -10,15 +12,20 @@ at rho = 0, 0.5 and 1, common-current metrics, FastQSL connectivity and twist,
 six-face energy and helicity, and diagnostic weight sensitivity. Archived results
 retain their original solver provenance; later solver updates do not rewrite them.
 
+> The method and this repository were renamed from NFGS to CFGS in December 2026.
+> The archived tables in `reference_results/` and `provenance/`, and the result keys
+> and file names that the scripts read and write (for example `nfgs_rho_0.5`), keep
+> the earlier name. Release v0.1.0 predates the change.
+
 ## Layout
 
 ```text
-nfgs_solver.py             Single-file solver; NumPy + PyTorch only
+cfgs_solver.py             Single-file solver; NumPy + PyTorch only
 experiments/              One independently runnable script per experiment
 configs/                  Experiment JSON configs, campaign configs, physical protocol
 run_experiments.py        Integrated dependency-aware runner with logs and resume
 notebooks/results_overview.ipynb  Overview of all result tables and figures
-nfgs/                     Runner, diagnostics, portable numerical support modules
+cfgs/                     Runner, diagnostics, portable numerical support modules
 examples/                 Reconstruct a user-supplied vector boundary
 reference_results/        Clearly labelled archived manuscript result tables
 provenance/               Original source hashes and refactoring verification
@@ -26,7 +33,7 @@ third_party/FastQSL/      CUDA tracer with its separate license
 ```
 
 Every public experiment script reads its corresponding JSON config. Numerical
-support functions live under `nfgs/_backend`; they import the same single-file
+support functions live under `cfgs/_backend`; they import the same single-file
 solver as the public API. The original research checkout is not needed.
 
 ## Install
@@ -39,10 +46,10 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 python -m pip install -e '.[notebook,topology,render]'
-python -m ipykernel install --prefix .venv --name nfgs --display-name 'NFGS (.venv)'
+python -m ipykernel install --prefix .venv --name cfgs --display-name 'CFGS (.venv)'
 ```
 
-NFGS itself runs on CPU or CUDA. Manuscript-sized reconstructions are designed
+CFGS itself runs on CPU or CUDA. Manuscript-sized reconstructions are designed
 for CUDA. FastQSL requires an NVIDIA GPU and a CUDA toolkit with `nvcc` on PATH.
 If CUDA was installed by the optional pip packages, add its `bin` directory to
 PATH. `topology` uses CuPy for CUDA 12; use the matching CuPy distribution for
@@ -50,11 +57,11 @@ another toolkit version. CPU numerical checks need only `pip install -e .`.
 
 ## Single-file solver
 
-Copy only `nfgs_solver.py` to use the solver independently of this package:
+Copy only `cfgs_solver.py` to use the solver independently of this package:
 
 ```python
-from nfgs_solver import NFGSSolverGPU
-solver = NFGSSolverGPU(Nx, Ny, Nz, dx, dy, dz,
+from cfgs_solver import CFGSSolverGPU
+solver = CFGSSolverGPU(Nx, Ny, Nz, dx, dy, dz,
     device='cuda', profile='observation')   # or profile='benchmark'
 solver.set_bottom_vector_boundary(Bx, By, Bz, smooth_passes=0)
 history = solver.iterate(init_mode='gs_cfcf')  # stop rule comes from the profile
@@ -74,7 +81,7 @@ modes and the mixed CCI weight `rho=0.5`
 | lateral `J_par` taper | none | four-cell cosine taper on the side walls |
 | stop rule | `sigma_best`: 40 steps without `sigma_J` gain (tol 1e-5, at most 3000), lowest-`sigma_J` state returned | weighted fixed-point residual `r_w < 5e-4`, at most 300, semiconvergence guard |
 
-The tables `SOLVER_PROFILES` and `ITERATION_PROFILES` in `nfgs_solver.py` list
+The tables `SOLVER_PROFILES` and `ITERATION_PROFILES` in `cfgs_solver.py` list
 every value. An explicitly passed keyword still overrides its profile value
 (sensitivity studies) and is recorded in `history["profile_overrides"]`.
 
@@ -110,10 +117,10 @@ python run_experiments.py --config configs/campaign_paper.json --device cuda --r
 
 Archived NFPT comparison inputs are fetched from the versioned data release
 and verified with `configs/archived_inputs_manifest.json`. They are data, not
-NFGS output caches. A local archive can be used without network access:
+CFGS output caches. A local archive can be used without network access:
 
 ```bash
-python -m nfgs.inputs --manifest configs/archived_inputs_manifest.json \
+python -m cfgs.inputs --manifest configs/archived_inputs_manifest.json \
   --destination data/nfpt --archive /path/to/nfpt_comparison_fields.tar
 ```
 
@@ -168,7 +175,7 @@ See `docs/reproduction.md` for the manuscript-to-experiment mapping and
 
 ## Attribution
 
-Please cite the accompanying NFGS manuscript and Yi et al. (2022) for NFPT.
+Please cite the accompanying CFGS manuscript and Yi et al. (2022) for NFPT.
 FastQSL retains its CC BY-NC-SA 4.0 license; see `THIRD_PARTY.md`.
 
 

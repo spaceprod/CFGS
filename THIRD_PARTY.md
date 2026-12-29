@@ -3,7 +3,7 @@
 `third_party/FastQSL` contains the FastQSL implementation associated with Zhang
 et al. (2022), *FastQSL: A Fast Computation Method for Quasi-Separatrix Layers*.
 Its license is Creative Commons Attribution-NonCommercial-ShareAlike 4.0,
-retained in `third_party/FastQSL/LICENSE`. This is separate from the NFGS license.
+retained in `third_party/FastQSL/LICENSE`. This is separate from the CFGS license.
 The original archive source and local CUDA kernel adaptations are described in
 `third_party/FastQSL/ARCHIVE_SOURCE.md` and its README. Those changes are retained
 for the same tracing behavior as the manuscript.

@@ -2,9 +2,9 @@
 import json,tempfile,unittest
 from pathlib import Path
 import numpy as np
-from nfgs.controlled import evaluate,load,match,cci_errors
-from nfgs.diagnostics.common_fd2 import curl,divergence
-from nfgs.paths import project_root
+from cfgs.controlled import evaluate,load,match,cci_errors
+from cfgs.diagnostics.common_fd2 import curl,divergence
+from cfgs.paths import project_root
 
 
 class ControlledEvaluationTests(unittest.TestCase):

@@ -3,8 +3,8 @@
 from pathlib import Path
 import argparse,json,csv,math,statistics,time
 import numpy as np
-from nfgs.controlled_cases import dump
-from nfgs.comparison_policy import read_policy,published_rows
+from cfgs.controlled_cases import dump
+from cfgs.comparison_policy import read_policy,published_rows
 
 
 def main():
@@ -76,7 +76,7 @@ def main():
     dump(destination/'report_manifest.json',summary)
     text=['# Classical comparison 실행 결과','',
           '신규 실행은 공통 FD2/GS 평가 결과이며 출판 NFPT 수치를 대체하지 않는다.',
-          'CCI 제어의 효과는 같은 NFGS 설정에서 rho=0 대비 변화로 해석한다.',
+          'CCI 제어의 효과는 같은 CFGS 설정에서 rho=0 대비 변화로 해석한다.',
           '방법별 경계, 정밀도, 계산 영역 및 시간 측정 차이를 함께 보고한다.',
           'NFPT Fortran 소스와 실행 파일은 공개하지 않는다.']
     if failures:text.extend(['','## 실패 작업',*['- '+f['job']+': '+str(f['error']) for f in failures]])

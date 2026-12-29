@@ -1,7 +1,7 @@
 import unittest
 from pathlib import Path
-from nfgs.paths import project_root
-from nfgs.workflow import read_config, plan, experiment_arguments
+from cfgs.paths import project_root
+from cfgs.workflow import read_config, plan, experiment_arguments
 
 
 class WorkflowTests(unittest.TestCase):

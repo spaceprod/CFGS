@@ -17,4 +17,4 @@ Local patches retained here:
 2. Device-heap safety (2026-07-21): `TraceAllBline` in `TraceBline*.cu` uses
    stack locals instead of device `new`/`delete`. Concurrent launches of a
    full-resolution `y=0` plane (~5e4 threads) used to exhaust the default CUDA
-   malloc heap and raise `cudaErrorIllegalAddress` on NFGS fields.
+   malloc heap and raise `cudaErrorIllegalAddress` on CFGS fields.

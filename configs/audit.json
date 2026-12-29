@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "audit",
   "description": "Check full weight coverage, numerical provenance and manuscript stopping rules",
-  "entrypoint": "nfgs.audit",
+  "entrypoint": "cfgs.audit",
   "arguments": {
     "output_root": "{output_root}"
   },

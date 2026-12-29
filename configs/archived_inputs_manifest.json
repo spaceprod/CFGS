@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "url": "https://github.com/spaceprod/NFGS/releases/download/v0.1.0/nfpt_comparison_fields.tar",
+  "url": "https://github.com/spaceprod/CFGS/releases/download/v0.1.0/nfpt_comparison_fields.tar",
   "archive_name": "nfpt_comparison_fields.tar",
   "archive_sha256": "af7dc54eee4112f8579e5702add4fc419f4b5393f4b8180522d5c35d1b922e8a",
   "files": [
@@ -23,5 +23,5 @@
       "origin": "Archived Fortran NFPT output used by the manuscript structural comparison; distinct from published metric values."
     }
   ],
-  "provenance_note": "Frozen NFPT comparison inputs. NFGS reconstructs its own fields anew; these are neither NFGS outputs nor a claim of re-running the original NFPT code."
+  "provenance_note": "Frozen NFPT comparison inputs. CFGS reconstructs its own fields anew; these are neither CFGS outputs nor a claim of re-running the original NFPT code."
 }

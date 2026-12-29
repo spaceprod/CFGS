@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "current_evidence",
   "description": "Unified TD and Low--Lou evidence tables, including rho baselines and CCI",
-  "entrypoint": "nfgs.current_evidence",
+  "entrypoint": "cfgs.current_evidence",
   "arguments": {
     "campaign_root": "{output_root}"
   },

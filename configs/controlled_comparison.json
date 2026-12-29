@@ -36,7 +36,7 @@
     "fortran_source_revision": "local_archive_nfpt_1.0.2_and_nfptpack_1.0.0_checksum_identified",
     "fortran_source_license": null,
     "native_precision": "real(kind=8): float64",
-    "GPU_baseline_class": "nfgs_solver.NFPTSolverGPU",
+    "GPU_baseline_class": "cfgs_solver.NFPTSolverGPU",
     "equivalence_to_fortran": "requires_verification",
     "source_environment_variable": "NFPT_SOURCE_ROOT",
     "source_files_sha256": {

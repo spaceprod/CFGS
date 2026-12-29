@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "common_diagnostics",
   "description": "Common FD2 curl, boundary imprint, height profiles and energy diagnostics",
-  "entrypoint": "nfgs._backend.scripts.recompute_td_referee_diagnostics",
+  "entrypoint": "cfgs._backend.scripts.recompute_td_referee_diagnostics",
   "arguments": {
     "field_dir": "{output_root}/rho_full/fields",
     "case_meta_dir": "{output_root}/rho_full/fields",

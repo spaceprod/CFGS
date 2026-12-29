@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Run a full-budget NFGS or Python NFPT job on an immutable case."""
+"""Run a full-budget CFGS or Python NFPT job on an immutable case."""
 from pathlib import Path
 import argparse,json,time,sys,hashlib
 import numpy as np
 import torch
-from nfgs.paths import project_root
-from nfgs.controlled_cases import prepare_case,dump,sha
-from nfgs_solver import NFGSSolverGPU,NFPTSolverGPU
-from nfgs.controlled import cci_errors
-from nfgs.diagnostics.common_fd2 import curl
-from nfgs._backend.scripts.plot_nfgs_td_robin_metrics_vs_er import make_bgt_helper_solver,bottom_plane_bgt_nfgs
+from cfgs.paths import project_root
+from cfgs.controlled_cases import prepare_case,dump,sha
+from cfgs_solver import CFGSSolverGPU,NFPTSolverGPU
+from cfgs.controlled import cci_errors
+from cfgs.diagnostics.common_fd2 import curl
+from cfgs._backend.scripts.plot_cfgs_td_robin_metrics_vs_er import make_bgt_helper_solver,bottom_plane_bgt_cfgs
 from types import SimpleNamespace
 
 
@@ -22,9 +22,9 @@ def main():
     with np.load(folder/'boundary.npz') as data:boundary={k:np.asarray(data[k]) for k in ['Bx','By','Bz']}
     nx,ny,nz=meta['grid_xyz'];dx,dy,dz=meta['spacing_xyz'];settings=job['settings'];solver_diagnostic=job.get('stage')!='timing';diagnostic=bool(settings.get('iteration_observers',solver_diagnostic))
     torch.set_num_threads(8);torch.backends.cuda.matmul.allow_tf32=False;torch.backends.cudnn.allow_tf32=False
-    cls=NFPTSolverGPU if job['method']=='NFPT_GPU' else NFGSSolverGPU
+    cls=NFPTSolverGPU if job['method']=='NFPT_GPU' else CFGSSolverGPU
     kwargs=dict(device='cuda',dtype=torch.float32,lateral_wall='paper_bc1',pin_potential_boundaries=False,buffer_thickness=0,padded_buffer_zone=True,pad_calculation_domain=True,calculation_domain_mode=settings.get('padding_mode','mudpack_legacy'))
-    if cls is NFGSSolverGPU:
+    if cls is CFGSSolverGPU:
         kwargs.update(source_partition_mode='legacy_single_field' if job['method']=='NFGS_legacy' else 'gaussian_separated',
             bottom_divergence_robin_weight=settings.get('rho',0),mean_bz_policy='uniform_open',
             horizontal_zero_mode_policy='omit' if job['method']=='NFGS_legacy' else 'frozen_linear_harmonic',d0_zero_mode_policy='project',source_zero_mode_policy='project',
@@ -51,7 +51,7 @@ def main():
     if diagnostic:
         args=SimpleNamespace(mean_bz_policy='uniform_open',horizontal_zero_mode_policy='frozen_linear_harmonic',d0_zero_mode_policy='project',source_zero_mode_policy='project',harmonic_residual_policy='diagnose',mean_mode_tolerance=1e-6,source_zero_mode_tolerance=.01,gaussian_horizontal_operator='spectral')
         monitor_helper=make_bgt_helper_solver(nx=nx,ny=ny,dx=dx,dy=dy,dz=dz,device='cpu',dtype=torch.float64,args=args)
-        target_cci=bottom_plane_bgt_nfgs(monitor_helper,{k:v[None] for k,v in boundary.items()})
+        target_cci=bottom_plane_bgt_cfgs(monitor_helper,{k:v[None] for k,v in boundary.items()})
     events=[];previous=None;monitor_seconds=0.
     sy,sx=solver.fov_slice_yx
     def safe(value):
@@ -70,7 +70,7 @@ def main():
         if diagnostic and (n==1 or n%10==0):
             diagnostic_start=time.perf_counter()
             fields={k:B[i,:nz,sy,sx].detach().cpu().numpy().astype(np.float64) for i,k in enumerate(['Bx','By','Bz'])}
-            candidate=bottom_plane_bgt_nfgs(monitor_helper,fields)
+            candidate=bottom_plane_bgt_cfgs(monitor_helper,fields)
             errors=cci_errors(target_cci,candidate,slices,[1e-8,.01,.05])
             event['E_rel_Bgt']=errors['E_rel_Bgt'];event['E_rel_Bgt_L2']=errors['E_rel_Bgt_L2']
             current=curl(fields,(dx,dy,dz));b=np.stack([fields[k][slices] for k in ['Bx','By','Bz']]);j=np.stack([current[k][slices] for k in ['Jx','Jy','Jz']])
@@ -103,7 +103,7 @@ def main():
         'peak_GPU_allocated_bytes':torch.cuda.max_memory_allocated(),'native_stop_reason':history.get('stop_reason'),
         'iterations':len(history.get('sigma',[])),'best_iteration':history.get('best_iter'),
         'diagnostic_overhead_s':monitor_seconds,'timing_instrumented':diagnostic,'end_to_end_scope':'cached canonical input load through synchronized field computation and NPZ export; excludes common evaluation and case generation','CUDA_synchronization_bracketed':True,'field_sha256':sha(out/'field.npz'),
-        'solver_source_sha256':sha(project_root()/'nfgs_solver.py')})
+        'solver_source_sha256':sha(project_root()/'cfgs_solver.py')})
     dump(out/'progress.json',{'status':'solver_complete','iteration':len(history.get('sigma',[])),'updated_at':time.time()})
 
 

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "reader_diagnostics",
   "description": "Height-dependent force-freeness, anisotropic Low--Lou metrics, Q thresholds and selection sensitivity",
-  "entrypoint": "nfgs.reader_diagnostics",
+  "entrypoint": "cfgs.reader_diagnostics",
   "arguments": {
     "output_root": "{output_root}"
   },

@@ -3,8 +3,8 @@
 from pathlib import Path
 import argparse,json,time,subprocess,os,sys,traceback,shutil,hashlib
 import psutil
-from nfgs.controlled_cases import prepare_case,dump
-from nfgs.comparison_policy import read_policy,require_allowed_job,normalize_pause_timings
+from cfgs.controlled_cases import prepare_case,dump
+from cfgs.comparison_policy import read_policy,require_allowed_job,normalize_pause_timings
 ROOT=Path(__file__).resolve().parents[1]
 CORE=ROOT/'.venv/bin/python'
 

@@ -17,7 +17,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--repository",
-        help="OWNER/NFGS; defaults to the authenticated personal account",
+        help="OWNER/CFGS; defaults to the authenticated personal account",
     )
     p.add_argument(
         "--archive", type=Path, default=ROOT / "release_data/nfpt_comparison_fields.tar"
@@ -33,7 +33,7 @@ def main():
     owner = command(
         [a.gh, "api", "user", "--jq", ".login"], capture=True, env=env
     ).stdout.strip()
-    repository = a.repository or f"{owner}/NFGS"
+    repository = a.repository or f"{owner}/CFGS"
     if len(repository.split("/")) != 2:
         p.error("Expected OWNER/REPOSITORY")
     url = f"https://github.com/{repository}"
@@ -51,9 +51,9 @@ def main():
     cff.write_text(text)
     availability = ROOT / "docs/manuscript_code_availability.md"
     availability.write_text(
-        "The standalone NFGS solver, experiment scripts and configurations, integrated reproduction runner, and results-overview notebook are publicly available at "
+        "The standalone CFGS solver, experiment scripts and configurations, integrated reproduction runner, and results-overview notebook are publicly available at "
         + url
-        + ". Release v0.1.0 includes checksum-verified archived NFPT comparison fields and the manuscript result tables. The repository documents the numerical environment, benchmark parameters, scoring domains, and commands required to reproduce the reconstructions and diagnostics.\n\n독립 실행 가능한 NFGS 풀이기, 실험별 스크립트와 설정 파일, 통합 재현 실행기, 결과 개요 노트북은 "
+        + ". Release v0.1.0 includes checksum-verified archived NFPT comparison fields and the manuscript result tables. The repository documents the numerical environment, benchmark parameters, scoring domains, and commands required to reproduce the reconstructions and diagnostics.\n\n독립 실행 가능한 CFGS 풀이기, 실험별 스크립트와 설정 파일, 통합 재현 실행기, 결과 개요 노트북은 "
         + url
         + " 에 공개되어 있다. v0.1.0 배포본에는 체크섬으로 검증하는 보관된 NFPT 비교 자기장과 논문의 결과표가 포함되어 있다. 저장소에는 복원과 진단을 재현하는 데 필요한 수치 환경, 검증 매개변수, 평가 영역 및 실행 명령을 제시한다.\n"
     )
@@ -80,7 +80,7 @@ def main():
                 "git",
                 "commit",
                 "-m",
-                "Publish standalone NFGS and manuscript reproduction suite",
+                "Publish standalone CFGS and manuscript reproduction suite",
             ]
         )
     exists = command(
@@ -129,7 +129,7 @@ def main():
                 "--target",
                 "main",
                 "--title",
-                "NFGS v0.1.0: manuscript reproduction suite",
+                "CFGS v0.1.0: manuscript reproduction suite",
                 "--notes",
                 "Standalone solver, experiment scripts and explicit configurations, integrated reproduction workflow, overview notebook and checksum-pinned archived NFPT comparison inputs. Archived result tables are distinguished from fresh campaign results.",
             ],

@@ -2,13 +2,13 @@
 """Apply the same scalar operators, raw FastQSL protocol and six-face diagnostics."""
 from pathlib import Path
 import argparse,json,numpy as np
-from nfgs.controlled import evaluate
-from nfgs.controlled_cases import dump,sha
-from nfgs.comparison_policy import read_policy
-from nfgs.diagnostics.topology_metrics import q_map_metrics,endpoint_pair_metrics
-from nfgs.diagnostics.volume_diagnostics import cell_center_potential,energy_diagnostics
-from nfgs.diagnostics.helicity_diagnostics import relative_helicity_diagnostics
-from nfgs._backend.util.fastqsl_plane import compute_bottom_qmap,compute_y0_qmap
+from cfgs.controlled import evaluate
+from cfgs.controlled_cases import dump,sha
+from cfgs.comparison_policy import read_policy
+from cfgs.diagnostics.topology_metrics import q_map_metrics,endpoint_pair_metrics
+from cfgs.diagnostics.volume_diagnostics import cell_center_potential,energy_diagnostics
+from cfgs.diagnostics.helicity_diagnostics import relative_helicity_diagnostics
+from cfgs._backend.util.fastqsl_plane import compute_bottom_qmap,compute_y0_qmap
 
 
 def safe(value):

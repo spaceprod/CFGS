@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "td_rho_scan",
   "description": "Reconstruct all three TD cases at eleven CCI weights",
-  "entrypoint": "nfgs._backend.scripts.run_nfgs_td_robin_weight_sweep",
+  "entrypoint": "cfgs._backend.scripts.run_cfgs_td_robin_weight_sweep",
   "arguments": {
     "output_dir": "{output_root}/rho_full",
     "benchmarks": "td1,td2,td3",

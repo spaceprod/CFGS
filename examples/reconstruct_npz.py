@@ -13,7 +13,7 @@ import argparse, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np, torch
-from nfgs_solver import NFGSSolverGPU, resolve_profile
+from cfgs_solver import CFGSSolverGPU, resolve_profile
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 p.add_argument("boundary", type=Path)
 p.add_argument("--output", type=Path, default=Path("reconstruction.npz"))
@@ -34,7 +34,7 @@ with np.load(a.boundary) as d:
 device = (
     ("cuda" if torch.cuda.is_available() else "cpu") if a.device == "auto" else a.device
 )
-solver = NFGSSolverGPU(
+solver = CFGSSolverGPU(
     nx, ny, nz, dx, dy, dz,
     device=device,
     profile=a.profile,

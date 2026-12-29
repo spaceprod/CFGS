@@ -5,7 +5,7 @@ GitHub CLI with the account that should own the repository:
 
 ```bash
 gh auth login
-python scripts/publish_release.py --repository OWNER/NFGS \
+python scripts/publish_release.py --repository OWNER/CFGS \
   --archive release_data/nfpt_comparison_fields.tar
 ```
 

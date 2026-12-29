@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "source_support",
   "description": "Independent below/above compact-current source attribution",
-  "entrypoint": "nfgs._backend.experiments.nfgs_paper.source_support_manufactured.run",
+  "entrypoint": "cfgs._backend.experiments.cfgs_paper.source_support_manufactured.run",
   "arguments": {
     "output_dir": "{output_root}/source_support_manufactured",
     "resolutions": "33,65,97",

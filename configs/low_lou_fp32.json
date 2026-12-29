@@ -2,7 +2,7 @@
   "schema_version": 1,
   "id": "low_lou_fp32",
   "description": "Low--Lou LL1, LL2 and LL3 at rho=0.5 in single precision",
-  "entrypoint": "nfgs._backend.experiments.nfgs_paper.analytic_nlfff.run",
+  "entrypoint": "cfgs._backend.experiments.cfgs_paper.analytic_nlfff.run",
   "arguments": {
     "output_dir": "{output_root}/low_lou_family_rho0p5/float32",
     "field_cache_dir": "{output_root}/low_lou_family_rho0p5/float32/fields",
